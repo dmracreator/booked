@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#252923">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>BOOKED · Reading & Writing Planner</title>
+<style>
+:root{color-scheme:light;--ink:#252923;--paper:#f5f2ea;--card:#fffdf7;--line:#d8d6ca;--muted:#595e53;--green:#365345;--rust:#8b4637;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}header{background:var(--ink);color:var(--paper);padding:26px max(20px,calc((100vw - 1060px)/2));padding-top:max(26px,env(safe-area-inset-top))}header p{margin:0;color:#e3ddcf}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.13}h1{font-size:clamp(3rem,9vw,6rem);letter-spacing:-.06em;margin:0}h2{font-size:1.75rem;margin:0 0 12px}h3{font-size:1.3rem;margin:0 0 6px}
+main{max-width:1100px;margin:auto;padding:20px 20px max(28px,env(safe-area-inset-bottom))}p{margin:0 0 12px}.toolbar,.actions,.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.toolbar{margin-bottom:14px}.toolbar label{flex:1;min-width:160px}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}.stack{display:grid;gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,24px);min-width:0}.fields,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stats{margin-bottom:12px}.stat{background:var(--paper);border-radius:12px;padding:12px}.stat strong{display:block;font-variant-numeric:tabular-nums}form{display:grid;gap:12px}label{display:grid;gap:4px;font-weight:600}small,.muted{color:var(--muted);font-size:.875rem}
+input,select,textarea,button{font:inherit;color:inherit;min-height:44px;border:1px solid #a6a99b;border-radius:8px;padding:8px 10px}input,select,textarea{width:100%;min-width:0;background:#fff}input[type=date]{-webkit-appearance:none;appearance:none}textarea{min-height:94px;resize:vertical}button{background:var(--green);color:white;border-color:var(--green);cursor:pointer}button.secondary{background:transparent;color:var(--ink);border-color:#a6a99b}button[aria-pressed=true]{background:var(--ink);color:white}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:2px}.calendar{list-style:none;padding:0;margin:10px 0 0}.calendar li{border-top:1px solid var(--line)}.day{width:100%;text-align:left;background:transparent;color:var(--ink);border:0;border-radius:6px;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 5px}.day[aria-current=date]{background:#e8ede3}.day strong,.day small{overflow-wrap:anywhere}.mark{font-size:1.1rem;color:var(--green)}progress{width:100%;height:8px;accent-color:var(--green)}.day progress{width:48px;display:block}.day .pct{text-align:right;font-size:.875rem}.notice{min-height:1.5em;margin:12px 0 0}details summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0;font-weight:600}[hidden]{display:none!important}@media(max-width:710px){.layout{grid-template-columns:1fr}}@media(max-width:375px){main{padding-inline:12px}}
+</style>
+</head>
+<body>
+<header><h1>BOOKED</h1><p>Your reading and writing planner</p></header>
+<main>
+<div class="toolbar" id="toolbar" hidden>
+<label>Active plan<select id="plans"></select></label>
+<button type="button" class="secondary" id="new-plan">New plan</button>
+<button type="button" class="secondary" id="edit-plan">Edit plan</button>
+</div>
+<section class="card" id="setup">
+<h2 id="setup-title">Create a plan</h2>
+<form id="plan-form">
+<div class="fields">
+<label>Reading book<input name="book" maxlength="120" placeholder="Book title"></label>
+<label>Writing project<input name="project" maxlength="120" placeholder="Project or manuscript"></label>
+<label>Reading goal<input name="pages" type="number" min="0" max="1000000" step="1" value="20" required><small id="page-unit">Pages per day</small></label>
+<label>Writing goal<input name="words" type="number" min="0" max="1000000" step="1" value="500" required><small id="word-unit">Words per day</small></label>
+<label>Goal basis<select name="basis"><option value="daily">Per day</option><option value="period">Whole plan</option></select></label>
+<label>Number of days<input name="days" type="number" min="1" max="366" step="1" value="30" required></label>
+<label>Start date<input name="start" type="date" required></label>
+</div>
+<p class="muted" id="estimate" aria-live="polite"></p>
+<div class="actions"><button id="submit-plan">Create plan</button><button type="button" class="secondary" id="cancel-plan" hidden>Cancel</button></div>
+</form>
+</section>
+<div class="layout" id="tracker" hidden>
+<div class="stack">
+<section class="card"><h2 id="plan-name"></h2><p class="muted" id="plan-period"></p><div class="stats" id="plan-stats"></div><p id="plan-summary" class="muted"></p><p id="week-summary" class="muted"></p></section>
+<section class="card"><h2 id="log-date">Daily log</h2><form id="log-form">
+<div class="fields">
+<label id="read-field">Pages read<input name="pages" type="number" min="0" max="1000000" step="1" required><small id="read-target"></small></label>
+<label id="write-field">Words written<input name="words" type="number" min="0" max="1000000" step="1" required><small id="write-target"></small></label>
+</div>
+<div class="fields"><label>Mark<select name="mark"><option value="">None</option><option>Done</option><option>Milestone</option><option>Rest day</option></select></label>
+<label>Tags<input name="tags" maxlength="180" placeholder="revise, draft"><small>Separate tags with commas</small></label></div>
+<label>Notes<textarea name="notes" maxlength="5000" placeholder="What did you read or work on?"></textarea></label>
+<div class="actions"><button>Save day</button><button type="button" class="secondary" id="mark-done">Mark done</button></div>
+</form></section>
+</div>
+<section class="card">
+<h2>Plan calendar</h2>
+<div class="filters" id="filters"><button class="secondary" data-filter="all" aria-pressed="true">All</button><button class="secondary" data-filter="pending" aria-pressed="false">Upcoming</button><button class="secondary" data-filter="done" aria-pressed="false">Completed</button><label>Tag<select id="tag-filter"><option value="">All tags</option></select></label></div>
+<ul class="calendar" id="calendar"></ul>
+</section>
+</div>
+<p class="notice" id="notice" role="status"></p>
+<details><summary>Backup & restore</summary><p class="muted">Plans are saved in this browser. Export a backup to move your plans to another device.</p><div class="actions"><button id="export" class="secondary">Export backup</button><label>Restore backup<input id="import" type="file" accept=".json,application/json"></label></div></details>
+</main>
+<script>
+'use strict';
+
+const $ = id => document.getElementById(id);
+const planForm = $('plan-form');
+const logForm = $('log-form');
+const storageKey = 'booked-planner-v1';
+const number = new Intl.NumberFormat();
+const dateFormat = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+const notice = message => { $('notice').textContent = message; };
+const fields = form => form.elements;
+const newId = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+const whole = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
+
+function dateKey(date) {
+  return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
+}
+
+function dateAt(plan, index) {
+  const date = new Date(plan.start + 'T12:00:00');
+  date.setDate(date.getDate() + index);
+  return date;
+}
+
+function validBackup(data) {
+  return data?.version === 1 && Array.isArray(data.plans) && data.plans.every(plan =>
+    plan && typeof plan.id === 'string' && typeof plan.book === 'string' && typeof plan.project === 'string' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(plan.start) && Number.isFinite(dateAt(plan, 0).getTime()) &&
+    ['daily', 'period'].includes(plan.basis) && whole(plan.days, 1, 366) &&
+    whole(plan.pages, 0, 1000000) && whole(plan.words, 0, 1000000) && plan.pages + plan.words > 0 &&
+    plan.logs && typeof plan.logs === 'object' && !Array.isArray(plan.logs) &&
+    Object.entries(plan.logs).every(([day, log]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && log &&
+      whole(log.pages, 0, 1000000) && whole(log.words, 0, 1000000) &&
+      ['', 'Done', 'Milestone', 'Rest day'].includes(log.mark) &&
+      typeof log.notes === 'string' && Array.isArray(log.tags) && log.tags.every(tag => typeof tag === 'string'))) &&
+    new Set(data.plans.map(plan => plan.id)).size === data.plans.length;
+}
+
+let state = { version: 1, plans: [], active: '' };
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (validBackup(saved)) state = saved;
+} catch {
+  notice('Saved plans could not be loaded.');
+}
+
+let selected = 0;
+let editId = '';
+let filter = 'all';
+const active = () => state.plans.find(plan => plan.id === state.active);
+const emptyLog = () => ({ pages: 0, words: 0, notes: '', tags: [], mark: '' });
+const item = (tag, content, className) => {
+  const el = document.createElement(tag);
+  el.textContent = content;
+  if (className) el.className = className;
+  return el;
+};
+
+function persist(message) {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+    notice(message);
+  } catch {
+    notice('Browser storage is unavailable. Export a backup before closing this page.');
+  }
+}
+
+function nameOf(plan) {
+  return [plan.book, plan.project].filter(Boolean).join(' · ') || 'Untitled plan';
+}
+
+function total(plan, kind) {
+  return plan[kind] * (plan.basis === 'daily' ? plan.days : 1);
+}
+
+function target(plan, kind, day) {
+  const amount = total(plan, kind);
+  return Math.floor(amount * (day + 1) / plan.days) - Math.floor(amount * day / plan.days);
+}
+
+function statusFor(log, pages, words) {
+  const goals = [[log.pages, pages], [log.words, words]].filter(pair => pair[1] > 0);
+  const met = goals.length > 0 && goals.every(([actual, goal]) => actual >= goal);
+  const done = log.mark === 'Done' || (log.mark !== 'Rest day' && met);
+  const percent = goals.length ? Math.floor(100 * goals.reduce((sum, [actual, goal]) =>
+    sum + Math.min(actual / goal, 1), 0) / goals.length) : 0;
+  return { done, percent: done ? 100 : percent };
+}
+
+function openSetup(plan) {
+  editId = plan?.id || '';
+  planForm.reset();
+  fields(planForm).pages.setCustomValidity('');
+  fields(planForm).start.value = dateKey(new Date());
+  if (plan) {
+    for (const key of ['book', 'project', 'pages', 'words', 'basis', 'days', 'start']) fields(planForm)[key].value = plan[key];
+  }
+  $('setup-title').textContent = plan ? 'Edit plan' : 'Create a plan';
+  $('submit-plan').textContent = plan ? 'Save plan' : 'Create plan';
+  $('cancel-plan').hidden = !active();
+  $('setup').hidden = false;
+  $('tracker').hidden = true;
+  showEstimate();
+}
+
+function planValues() {
+  const raw = Object.fromEntries(new FormData(planForm));
+  return { ...raw, book: raw.book.trim(), project: raw.project.trim(), pages: Number(raw.pages),
+    words: Number(raw.words), days: Number(raw.days) };
+}
+
+function showEstimate() {
+  const plan = planValues();
+  const daily = plan.basis === 'daily';
+  $('page-unit').textContent = daily ? 'Pages per day' : 'Pages for the whole plan';
+  $('word-unit').textContent = daily ? 'Words per day' : 'Words for the whole plan';
+  $('estimate').textContent = whole(plan.days, 1, 366) && whole(plan.pages, 0, 1000000) && whole(plan.words, 0, 1000000)
+    ? `Plan totals · ${number.format(total(plan, 'pages'))} pages · ${number.format(total(plan, 'words'))} words` : '';
+}
+
+function openPlan() {
+  const plan = active();
+  $('toolbar').hidden = !plan;
+  if (!plan) { openSetup(); return; }
+  const today = dateKey(new Date());
+  selected = Array.from({ length: plan.days }, (_, i) => dateKey(dateAt(plan, i))).indexOf(today);
+  if (selected < 0) selected = 0;
+  filter = 'all';
+  $('tag-filter').value = '';
+  $('plans').replaceChildren(...state.plans.map(entry => new Option(nameOf(entry), entry.id)));
+  $('plans').value = plan.id;
+  $('setup').hidden = true;
+  $('tracker').hidden = false;
+  render(true);
+}
+
+function render(loadLog) {
+  const plan = active();
+  const currentDate = dateAt(plan, selected);
+  const current = plan.logs[dateKey(currentDate)] || emptyLog();
+  const tagFilter = $('tag-filter');
+  const chosenTag = tagFilter.value;
+  const tags = new Set();
+  const dayRows = [];
+  let pages = 0;
+  let words = 0;
+  let completed = 0;
+  let weekPages = 0;
+  let weekWords = 0;
+  let weekPagesTarget = 0;
+  let weekWordsTarget = 0;
+  const weekStart = Math.floor(selected / 7) * 7;
+
+  for (let day = 0; day < plan.days; day++) {
+    const date = dateAt(plan, day);
+    const log = plan.logs[dateKey(date)] || emptyLog();
+    const pageGoal = target(plan, 'pages', day);
+    const wordGoal = target(plan, 'words', day);
+    const { done, percent } = statusFor(log, pageGoal, wordGoal);
+    pages += log.pages;
+    words += log.words;
+    completed += Number(done);
+    if (day >= weekStart && day < weekStart + 7) {
+      weekPages += log.pages;
+      weekWords += log.words;
+      weekPagesTarget += pageGoal;
+      weekWordsTarget += wordGoal;
+    }
+    log.tags.forEach(tag => tags.add(tag));
+    dayRows.push({day, date, log, done, percent, pageGoal, wordGoal});
+  }
+
+  tagFilter.replaceChildren(new Option('All tags', ''), ...[...tags].sort().map(tag => new Option(tag, tag)));
+  tagFilter.value = tags.has(chosenTag) ? chosenTag : '';
+  $('plan-name').textContent = nameOf(plan);
+  $('plan-period').textContent = `${dateFormat.format(dateAt(plan, 0))} – ${dateFormat.format(dateAt(plan, plan.days - 1))}, ${dateAt(plan, plan.days - 1).getFullYear()}`;
+  $('plan-stats').replaceChildren();
+  for (const [kind, count, label] of [['pages', pages, 'Pages read'], ['words', words, 'Words written']]) {
+    const goal = total(plan, kind);
+    const stat = item('div', '', 'stat');
+    stat.append(item('span', label, 'muted'), item('strong', goal ? `${number.format(count)} / ${number.format(goal)}` : number.format(count)));
+    if (goal) {
+      const meter = document.createElement('progress');
+      meter.max = goal;
+      meter.value = Math.min(count, goal);
+      meter.setAttribute('aria-label', label);
+      stat.append(meter);
+    }
+    $('plan-stats').append(stat);
+  }
+  $('plan-summary').textContent = `${completed} of ${plan.days} days complete`;
+  $('week-summary').textContent = `Week ${weekStart / 7 + 1} · ${number.format(weekPages)} / ${number.format(weekPagesTarget)} pages · ${number.format(weekWords)} / ${number.format(weekWordsTarget)} words`;
+  $('log-date').textContent = dateFormat.format(currentDate);
+  $('read-target').textContent = `Goal · ${number.format(target(plan, 'pages', selected))} pages`;
+  $('write-target').textContent = `Goal · ${number.format(target(plan, 'words', selected))} words`;
+
+  if (loadLog) {
+    for (const key of ['pages', 'words', 'mark', 'notes']) fields(logForm)[key].value = current[key];
+    fields(logForm).tags.value = current.tags.join(', ');
+  }
+
+  for (const button of $('filters').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+  }
+  const calendar = $('calendar');
+  calendar.replaceChildren();
+  for (const {day, date, log, done, percent, pageGoal, wordGoal} of dayRows) {
+    if ((filter === 'done' && !done) || (filter === 'pending' && (done || log.mark === 'Rest day')) ||
+      (tagFilter.value && !log.tags.includes(tagFilter.value))) continue;
+    const button = item('button', '', 'day');
+    button.type = 'button';
+    if (day === selected) button.setAttribute('aria-current', 'date');
+    const glyph = item('span', done ? '✓' : log.mark === 'Rest day' ? '–' : log.mark === 'Milestone' ? '◆' : '○', 'mark');
+    glyph.setAttribute('aria-hidden', 'true');
+    const body = item('span', '');
+    body.append(item('strong', dateFormat.format(date)));
+    const details = [];
+    if (plan.pages || log.pages) details.push(`${number.format(log.pages)}/${number.format(pageGoal)} pages`);
+    if (plan.words || log.words) details.push(`${number.format(log.words)}/${number.format(wordGoal)} words`);
+    if (log.mark) details.push(log.mark);
+    if (done && log.mark !== 'Done') details.push('Complete');
+    details.push(...log.tags);
+    if (log.notes) details.push('Note');
+    body.append(item('small', details.join(' · ')));
+    const progress = item('span', `${percent}%`, 'pct');
+    const meter = document.createElement('progress');
+    meter.max = 100;
+    meter.value = percent;
+    meter.setAttribute('aria-hidden', 'true');
+    progress.append(meter);
+    button.append(glyph, body, progress);
+    button.addEventListener('click', () => {
+      selected = day;
+      render(true);
+      fields(logForm).pages.focus({ preventScroll: true });
+      $('log-date').scrollIntoView({ block: 'nearest' });
+    });
+    const row = item('li', '');
+    row.append(button);
+    calendar.append(row);
+  }
+  if (!calendar.children.length) calendar.append(item('li', 'No days match this filter.', 'muted'));
+}
+
+planForm.addEventListener('input', () => {
+  fields(planForm).pages.setCustomValidity('');
+  showEstimate();
+});
+planForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const values = planValues();
+  if (values.pages + values.words === 0) {
+    fields(planForm).pages.setCustomValidity('Enter a reading or writing goal above zero.');
+    fields(planForm).pages.reportValidity();
+    return;
+  }
+  const existing = state.plans.find(plan => plan.id === editId);
+  if (existing) Object.assign(existing, values);
+  else {
+    const id = newId();
+    state.plans.push({ ...values, id, logs: {} });
+    state.active = id;
+  }
+  persist(existing ? 'Plan updated. Existing logs were kept.' : 'Plan created.');
+  openPlan();
+});
+
+$('new-plan').onclick = () => openSetup();
+$('edit-plan').onclick = () => openSetup(active());
+$('cancel-plan').onclick = openPlan;
+$('plans').onchange = event => {
+  state.active = event.target.value;
+  persist('');
+  openPlan();
+};
+
+logForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const raw = Object.fromEntries(new FormData(logForm));
+  const plan = active();
+  const tags = [...new Set(raw.tags.split(',').map(tag => tag.trim().toLowerCase()).filter(Boolean))];
+  plan.logs[dateKey(dateAt(plan, selected))] = { pages: Number(raw.pages), words: Number(raw.words),
+    mark: raw.mark, notes: raw.notes.trim(), tags };
+  persist('Day saved.');
+  render(true);
+});
+$('mark-done').onclick = () => {
+  fields(logForm).mark.value = 'Done';
+  logForm.requestSubmit();
+};
+$('filters').addEventListener('click', event => {
+  const button = event.target.closest('button[data-filter]');
+  if (button) { filter = button.dataset.filter; render(false); }
+});
+$('tag-filter').onchange = () => render(false);
+
+$('export').onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'BOOKED-backup.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+$('import').onchange = async event => {
+  const input = event.target;
+  const file = input.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 20000000) throw new Error('Backup too large');
+    const backup = JSON.parse(await file.text());
+    if (!validBackup(backup)) throw new Error('Invalid backup');
+    const existing = new Set(state.plans.map(plan => plan.id));
+    const restored = backup.plans.map(plan => existing.has(plan.id) ?
+      { ...plan, id: newId() } : plan);
+    state.plans.push(...restored);
+    state.active ||= restored[0]?.id || '';
+    persist(`Restored ${restored.length} plans. Existing plans were kept.`);
+    openPlan();
+  } catch {
+    notice('This file could not be restored. Choose a BOOKED backup.');
+  } finally {
+    input.value = '';
+  }
+};
+
+if (!active()) state.active = state.plans[0]?.id || '';
+openPlan();
+
+</script>
+</body>
+</html>
