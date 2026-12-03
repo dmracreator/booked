@@ -11,11 +11,36 @@
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}header{background:var(--ink);color:var(--paper);padding:26px max(20px,calc((100vw - 1060px)/2));padding-top:max(26px,env(safe-area-inset-top))}header p{margin:0;color:#e3ddcf}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.13}h1{font-size:clamp(3rem,9vw,6rem);letter-spacing:-.06em;margin:0}h2{font-size:1.75rem;margin:0 0 12px}h3{font-size:1.3rem;margin:0 0 6px}
 main{max-width:1100px;margin:auto;padding:20px 20px max(28px,env(safe-area-inset-bottom))}p{margin:0 0 12px}.toolbar,.actions,.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.toolbar{margin-bottom:14px}.toolbar label{flex:1;min-width:160px}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}.stack{display:grid;gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,24px);min-width:0}.fields,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stats{margin-bottom:12px}.stat{background:var(--paper);border-radius:12px;padding:12px}.stat strong{display:block;font-variant-numeric:tabular-nums}form{display:grid;gap:12px}label{display:grid;gap:4px;font-weight:600}small,.muted{color:var(--muted);font-size:.875rem}
 input,select,textarea,button{font:inherit;color:inherit;min-height:44px;border:1px solid #a6a99b;border-radius:8px;padding:8px 10px}input,select,textarea{width:100%;min-width:0;background:#fff}input[type=date]{-webkit-appearance:none;appearance:none}textarea{min-height:94px;resize:vertical}button{background:var(--green);color:white;border-color:var(--green);cursor:pointer}button.secondary{background:transparent;color:var(--ink);border-color:#a6a99b}button[aria-pressed=true]{background:var(--ink);color:white}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:2px}.calendar{list-style:none;padding:0;margin:10px 0 0}.calendar li{border-top:1px solid var(--line)}.day{width:100%;text-align:left;background:transparent;color:var(--ink);border:0;border-radius:6px;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 5px}.day[aria-current=date]{background:#e8ede3}.day strong,.day small{overflow-wrap:anywhere}.mark{font-size:1.1rem;color:var(--green)}progress{width:100%;height:8px;accent-color:var(--green)}.day progress{width:48px;display:block}.day .pct{text-align:right;font-size:.875rem}.notice{min-height:1.5em;margin:12px 0 0}details summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0;font-weight:600}[hidden]{display:none!important}@media(max-width:710px){.layout{grid-template-columns:1fr}}@media(max-width:375px){main{padding-inline:12px}}
+
+:root{--ink:#221e2b;--paper:#f5f3fa;--card:#fff;--line:#e6e1ef;--muted:#625b70;--green:#62488d;--rust:#8b4da7}
+body{background:radial-gradient(ellipse at top right,#f0e2f5,transparent 55%),var(--paper)}
+header{background:transparent;color:var(--ink);padding-bottom:8px}header p{color:var(--muted)}
+h1,h2,h3{font-family:system-ui,sans-serif;font-weight:700;letter-spacing:-.04em}h1{font-size:clamp(2.7rem,8vw,4.5rem)}
+.card{border-radius:24px;box-shadow:0 12px 30px #2c164508}
+nav{display:flex;gap:6px;max-width:1100px;margin:auto;padding:8px 20px;position:sticky;top:0;z-index:2;background:#f5f3fae8;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+nav button{flex:1;background:transparent;color:var(--muted);border:0;border-radius:14px;font-weight:650}nav button[aria-current=page]{background:#e8ddf6;color:#4f3479}
+button{border-radius:13px}input,select,textarea{border-radius:12px;border-color:#cfc6dc}.day[aria-current=date]{background:#eee5f8}
+.collection-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.collection-head h2{margin:0}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:12px}
+.book{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:12px;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);padding:10px;overflow-wrap:anywhere}
+.cover{width:58px;aspect-ratio:2/3;border-radius:8px;object-fit:cover;background:linear-gradient(145deg,#d9c8f2,#f3dbe9);display:grid;place-items:center;color:#573a7c;font-weight:750}
+.book small{display:block}.back{margin-bottom:12px}.calendar-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.calendar-bar input{width:auto;max-width:100%}
+.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.month-grid button{padding:3px 0;background:#f6f2fa;color:var(--ink);border-color:transparent;min-width:0}.month-grid button[aria-pressed=true]{background:var(--green);color:white}.month-grid small{font-size:.75rem}.dot{display:block;margin:auto;width:6px;height:6px;border-radius:50%;background:#a264c2}.month-grid button[aria-pressed=true] .dot{background:white}
+.year-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:16px}.year-grid section{border:1px solid var(--line);border-radius:16px;padding:8px}.year-grid .month-grid button{min-height:32px}.year-grid h3 button{width:100%;text-align:left}.calendar-list{display:grid;gap:8px;margin-top:16px}.calendar-list button{text-align:left}
+#metadata{margin-top:16px}.metadata-cover{display:flex;gap:12px;align-items:center}.metadata-cover label{flex:1;min-width:0}
 </style>
 </head>
 <body>
 <header><h1>BOOKED</h1><p>Your reading and writing planner</p></header>
+<nav aria-label="Main navigation">
+<button type="button" data-view="reading">Reading</button><button type="button" data-view="writing">Writing</button><button type="button" data-view="calendar">Calendar</button>
+</nav>
 <main>
+<section id="collection" hidden><div class="collection-head"><h2 id="collection-title"></h2><button id="add-book"></button></div><div class="books" id="book-list"></div></section>
+<section class="card" id="overview" hidden><h2>Calendar</h2><div class="calendar-bar" id="calendar-modes"><button class="secondary" data-mode="week">Week</button><button class="secondary" data-mode="month">Month</button><button class="secondary" data-mode="year">Year</button></div>
+<div class="calendar-bar"><button class="secondary" id="prev-period" aria-label="Previous period">‹</button><button class="secondary" id="today">Today</button><button class="secondary" id="next-period" aria-label="Next period">›</button><label>Go to date<input type="date" id="calendar-date"></label></div>
+<h3 id="period-label"></h3><div id="calendar-grid"></div><div class="calendar-list" id="calendar-detail"></div></section>
+<div id="workspace-view" hidden><button class="secondary back" id="back-books">All books</button>
 <div class="toolbar" id="toolbar" hidden>
 <label>Active plan<select id="plans"></select></label>
 <button type="button" class="secondary" id="new-plan">New plan</button>
@@ -57,6 +82,11 @@ input,select,textarea,button{font:inherit;color:inherit;min-height:44px;border:1
 <ul class="calendar" id="calendar"></ul>
 </section>
 </div>
+<section class="card" id="metadata" hidden><h2>Book details</h2><form id="metadata-form">
+<div class="metadata-cover"><span id="cover-preview"></span><label>Upload cover<input type="file" id="cover-file" accept="image/*"></label></div>
+<button type="button" class="secondary" id="remove-cover">Remove cover</button>
+<label>Book tags<input name="bookTags" maxlength="180" placeholder="fantasy, first draft"></label><p class="muted" id="metadata-status" role="status"></p><div><button>Save book details</button></div>
+</form></section></div>
 <p class="notice" id="notice" role="status"></p>
 <details><summary>Backup & restore</summary><p class="muted">Plans are saved in this browser. Export a backup to move your plans to another device.</p><div class="actions"><button id="export" class="secondary">Export backup</button><label>Restore backup<input id="import" type="file" accept=".json,application/json"></label></div></details>
 </main>
@@ -152,6 +182,9 @@ function statusFor(log, pages, words) {
 function openSetup(plan) {
   editId = plan?.id || '';
   planForm.reset();
+  if (!plan) {
+    fields(planForm)[workspaceKind === 'reading' ? 'words' : 'pages'].value = 0;
+  }
   fields(planForm).pages.setCustomValidity('');
   fields(planForm).start.value = dateKey(new Date());
   if (plan) {
@@ -252,6 +285,7 @@ function render(loadLog) {
   }
   $('plan-summary').textContent = `${completed} of ${plan.days} days complete`;
   $('week-summary').textContent = `Week ${weekStart / 7 + 1} · ${number.format(weekPages)} / ${number.format(weekPagesTarget)} pages · ${number.format(weekWords)} / ${number.format(weekWordsTarget)} words`;
+  $('plan-name').textContent = trackName(plan);
   $('log-date').textContent = dateFormat.format(currentDate);
   $('read-target').textContent = `Goal · ${number.format(target(plan, 'pages', selected))} pages`;
   $('write-target').textContent = `Goal · ${number.format(target(plan, 'words', selected))} words`;
@@ -325,11 +359,12 @@ planForm.addEventListener('submit', event => {
   }
   persist(existing ? 'Plan updated. Existing logs were kept.' : 'Plan created.');
   openPlan();
+  displayWorkspace();
 });
 
 $('new-plan').onclick = () => openSetup();
 $('edit-plan').onclick = () => openSetup(active());
-$('cancel-plan').onclick = openPlan;
+$('cancel-plan').onclick = () => showView(workspaceKind);
 $('plans').onchange = event => {
   state.active = event.target.value;
   persist('');
@@ -380,7 +415,7 @@ $('import').onchange = async event => {
     state.plans.push(...restored);
     state.active ||= restored[0]?.id || '';
     persist(`Restored ${restored.length} plans. Existing plans were kept.`);
-    openPlan();
+    showView(workspaceKind);
   } catch {
     notice('This file could not be restored. Choose a BOOKED backup.');
   } finally {
@@ -389,8 +424,283 @@ $('import').onchange = async event => {
 };
 
 if (!active()) state.active = state.plans[0]?.id || '';
-openPlan();
 
+let workspaceKind = 'reading';
+let calendarMode = 'month';
+let calendarDate = new Date();
+let draftCover = '';
+let coverRead = 0;
+const navButtons = [...document.querySelectorAll('nav button')];
+const monthFormat = new Intl.DateTimeFormat(undefined, {month: 'long', year: 'numeric'});
+const shortMonth = new Intl.DateTimeFormat(undefined, {month: 'long'});
+const weekdayFormat = new Intl.DateTimeFormat(undefined, {weekday: 'short'});
+
+function trackName(plan) {
+  return (workspaceKind === 'reading' ? plan.book : plan.project) || nameOf(plan);
+}
+
+function coverElement(cover, title) {
+  if (typeof cover === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(cover)) {
+    const img = item('img', '', 'cover');
+    img.src = cover;
+    img.alt = '';
+    return img;
+  }
+  return item('span', title.trim().slice(0, 1).toUpperCase() || 'B', 'cover');
+}
+
+function markNav(view) {
+  navButtons.forEach(button => {
+    if (button.dataset.view === view) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  });
+}
+
+function showView(view) {
+  coverRead++;
+  markNav(view);
+  $('workspace-view').hidden = true;
+  $('collection').hidden = view === 'calendar';
+  $('overview').hidden = view !== 'calendar';
+  if (view === 'calendar') {
+    renderOverview();
+    return;
+  }
+  workspaceKind = view;
+  const reading = view === 'reading';
+  $('collection-title').textContent = reading ? 'Reading trackers' : 'Writing trackers';
+  $('add-book').textContent = reading ? 'Add reading book' : 'Add writing project';
+  const list = $('book-list');
+  list.replaceChildren();
+  for (const plan of state.plans.filter(plan => reading ? plan.pages || plan.book : plan.words || plan.project)) {
+    const button = item('button', '', 'book');
+    const title = trackName(plan);
+    const kind = reading ? 'pages' : 'words';
+    const logged = Object.values(plan.logs).reduce((sum, log) => sum + log[kind], 0);
+    const copy = item('span', '');
+    copy.append(item('strong', title), item('small', `${number.format(logged)} / ${number.format(total(plan, kind))} ${kind}`));
+    if (typeof plan.bookTags === 'string' && plan.bookTags) copy.append(item('small', plan.bookTags));
+    button.append(coverElement(plan.cover, title), copy);
+    button.onclick = () => openWorkspace(plan);
+    list.append(button);
+  }
+  if (!list.children.length) list.append(item('p', reading ? 'Add a book to start tracking your reading.' : 'Add a project to start tracking your writing.', 'muted'));
+}
+
+function displayWorkspace() {
+  $('collection').hidden = true;
+  $('overview').hidden = true;
+  $('workspace-view').hidden = false;
+  $('toolbar').hidden = true;
+  const plan = active();
+  $('metadata').hidden = $('tracker').hidden || !plan;
+  editButton.hidden = $('metadata').hidden;
+  $('cancel-plan').hidden = false;
+  if ($('metadata').hidden) return;
+  coverRead++;
+  draftCover = plan.cover || '';
+  $('cover-file').value = '';
+  $('metadata-status').textContent = '';
+  fields($('metadata-form')).bookTags.value = typeof plan.bookTags === 'string' ? plan.bookTags : '';
+  showCover();
+  $('plan-name').textContent = trackName(plan);
+}
+
+function openWorkspace(plan, day) {
+  state.active = plan.id;
+  openPlan();
+  if (day !== undefined) {
+    selected = day;
+    render(true);
+  }
+  markNav(workspaceKind);
+  displayWorkspace();
+  window.scrollTo(0, 0);
+}
+
+navButtons.forEach(button => { button.onclick = () => showView(button.dataset.view); });
+$('back-books').onclick = () => showView(workspaceKind);
+$('add-book').onclick = () => {
+  openSetup();
+  displayWorkspace();
+  window.scrollTo(0, 0);
+};
+
+const editButton = $('edit-plan');
+$('back-books').after(editButton);
+editButton.onclick = () => {
+  openSetup(active());
+  displayWorkspace();
+};
+$('new-plan').remove();
+
+function showCover() {
+  $('cover-preview').replaceChildren(coverElement(draftCover, trackName(active())));
+  $('remove-cover').hidden = !draftCover;
+}
+
+$('remove-cover').onclick = () => {
+  coverRead++;
+  draftCover = '';
+  $('cover-file').value = '';
+  showCover();
+};
+
+$('cover-file').onchange = async event => {
+  const file = event.target.files[0];
+  const request = ++coverRead;
+  const status = $('metadata-status');
+  if (!file) return;
+  if (file.size > 20000000) {
+    status.textContent = 'Choose an image smaller than 20 MB.';
+    return;
+  }
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    if (request !== coverRead) return;
+    const canvas = document.createElement('canvas');
+    const scale = Math.min(1, 480 / img.naturalWidth, 720 / img.naturalHeight);
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(img, 0, 0, canvas.width, canvas.height);
+    draftCover = canvas.toDataURL('image/jpeg', 0.82);
+    showCover();
+    status.textContent = 'Cover ready to save.';
+  } catch {
+    if (request === coverRead) status.textContent = 'This image could not be opened. Try a JPEG or PNG.';
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+};
+
+$('metadata-form').onsubmit = event => {
+  event.preventDefault();
+  const plan = active();
+  plan.cover = draftCover;
+  plan.bookTags = fields(event.target).bookTags.value.split(',').map(tag => tag.trim()).filter(Boolean).join(', ');
+  persist('Book details saved.');
+  $('metadata-status').textContent = $('notice').textContent;
+};
+
+function calendarEntries() {
+  const entries = new Map();
+  for (const plan of state.plans) {
+    for (let day = 0; day < plan.days; day++) {
+      const key = dateKey(dateAt(plan, day));
+      if (!entries.has(key)) entries.set(key, []);
+      entries.get(key).push({plan, day, log: plan.logs[key] || emptyLog()});
+    }
+  }
+  return entries;
+}
+
+function monthStart(date, offset = 0) {
+  return new Date(date.getFullYear(), date.getMonth() + offset, 1, 12);
+}
+
+function weekStart(date) {
+  const start = new Date(date);
+  start.setDate(date.getDate() - (date.getDay() + 6) % 7);
+  return start;
+}
+
+function makeGrid(date, entries, weekOnly) {
+  const first = weekOnly ? weekStart(date) : monthStart(date);
+  const grid = item('div', '', 'month-grid');
+  const monday = weekStart(first);
+  for (let i = 0; i < 7; i++) {
+    const weekday = new Date(monday);
+    weekday.setDate(monday.getDate() + i);
+    grid.append(item('small', weekdayFormat.format(weekday)));
+  }
+  if (!weekOnly) {
+    for (let i = 0; i < (first.getDay() + 6) % 7; i++) grid.append(item('span', ''));
+  }
+  const days = weekOnly ? 7 : new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+  for (let i = 0; i < days; i++) {
+    const current = new Date(first);
+    current.setDate(first.getDate() + i);
+    const key = dateKey(current);
+    const count = entries.get(key)?.length || 0;
+    const button = item('button', String(current.getDate()));
+    button.setAttribute('aria-label', `${dateFormat.format(current)}${count ? `, ${count} plans` : ''}`);
+    button.setAttribute('aria-pressed', String(key === dateKey(calendarDate)));
+    if (count) button.append(item('span', '', 'dot'));
+    button.onclick = () => { calendarDate = current; renderOverview(); };
+    grid.append(button);
+  }
+  return grid;
+}
+
+function renderOverview() {
+  const entries = calendarEntries();
+  const grid = $('calendar-grid');
+  grid.replaceChildren();
+  grid.className = calendarMode === 'year' ? 'year-grid' : '';
+  $('calendar-date').value = dateKey(calendarDate);
+  document.querySelectorAll('[data-mode]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.mode === calendarMode));
+  });
+  const start = weekStart(calendarDate);
+  const end = new Date(start);
+  end.setDate(start.getDate() + 6);
+  $('period-label').textContent = calendarMode === 'year' ? calendarDate.getFullYear() :
+    calendarMode === 'week' ? `${dateFormat.format(start)} – ${dateFormat.format(end)}` : monthFormat.format(calendarDate);
+  if (calendarMode === 'year') {
+    for (let i = 0; i < 12; i++) {
+      const date = new Date(calendarDate.getFullYear(), i, 1, 12);
+      const section = item('section', '');
+      const title = item('button', shortMonth.format(date), 'secondary');
+      title.onclick = () => { calendarMode = 'month'; calendarDate = date; renderOverview(); };
+      const heading = item('h3', '');
+      heading.append(title);
+      section.append(heading, makeGrid(date, entries, false));
+      grid.append(section);
+    }
+  } else grid.append(makeGrid(calendarDate, entries, calendarMode === 'week'));
+  const detail = $('calendar-detail');
+  detail.replaceChildren(item('h3', dateFormat.format(calendarDate)));
+  const matches = entries.get(dateKey(calendarDate)) || [];
+  if (!matches.length) detail.append(item('p', 'No plans on this date.', 'muted'));
+  for (const {plan, day, log} of matches) {
+    const parts = [nameOf(plan)];
+    if (plan.pages) parts.push(`${log.pages}/${target(plan, 'pages', day)} pages`);
+    if (plan.words) parts.push(`${log.words}/${target(plan, 'words', day)} words`);
+    if (log.mark) parts.push(log.mark);
+    const button = item('button', parts.join(' · '), 'secondary');
+    button.onclick = () => {
+      workspaceKind = plan.pages ? 'reading' : 'writing';
+      openWorkspace(plan, day);
+    };
+    detail.append(button);
+  }
+}
+
+function movePeriod(direction) {
+  if (calendarMode === 'week') calendarDate.setDate(calendarDate.getDate() + 7 * direction);
+  else calendarDate = monthStart(calendarDate, direction * (calendarMode === 'year' ? 12 : 1));
+  renderOverview();
+}
+
+$('prev-period').onclick = () => movePeriod(-1);
+$('next-period').onclick = () => movePeriod(1);
+$('today').onclick = () => { calendarDate = new Date(); renderOverview(); };
+$('calendar-date').onchange = event => {
+  if (!event.target.value) return;
+  calendarDate = new Date(event.target.value + 'T12:00:00');
+  renderOverview();
+};
+document.querySelectorAll('[data-mode]').forEach(button => {
+  button.onclick = () => { calendarMode = button.dataset.mode; renderOverview(); };
+});
+
+showView('reading');
 </script>
 </body>
 </html>
